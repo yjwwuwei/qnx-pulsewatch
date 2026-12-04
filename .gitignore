@@ -1,0 +1,6 @@
+/build/
+/results/
+*.img
+*.qcow2
+*.raw
+.env
