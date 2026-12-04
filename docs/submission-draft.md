@@ -1,6 +1,10 @@
 # PulseWatch for QNX
 **Category:** Developer Tooling & Host Tools
 
+**Repository:** https://github.com/yjwwuwei/qnx-pulsewatch
+
+**Public demo (58 seconds):** https://www.youtube.com/watch?v=Ljb41xogN94
+
 **Elevator pitch:** Test whether a periodic QNX worker wakes up within its timing budget, then compare idle and loaded runs in a reproducible offline report.
 
 ## Inspiration
