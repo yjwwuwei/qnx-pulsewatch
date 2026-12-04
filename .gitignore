@@ -4,3 +4,8 @@
 *.qcow2
 *.raw
 .env
+
+__pycache__/
+*.pyc
+/report.html
+/report.json

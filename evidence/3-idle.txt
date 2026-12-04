@@ -1,0 +1,1 @@
+os=QNX release=8.0.0 arch=x86pc backend=qnx_timer_pulse period_ms=5 samples=300 threshold_us=1500 clock_res_ns=1000000 late_samples=3 skipped_slots=4 max_lateness_ns=10596846

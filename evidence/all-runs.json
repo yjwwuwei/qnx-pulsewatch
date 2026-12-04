@@ -1,0 +1,62 @@
+{
+  "1-idle": {
+    "samples": 300,
+    "late_samples": 11,
+    "skipped_slots": 3,
+    "p50_ns": 856001,
+    "p95_ns": 1101380,
+    "p99_ns": 2765126,
+    "max_ns": 10457594,
+    "budget_ok": false
+  },
+  "1-load": {
+    "samples": 300,
+    "late_samples": 300,
+    "skipped_slots": 268,
+    "p50_ns": 6776340,
+    "p95_ns": 9871733,
+    "p99_ns": 15660351,
+    "max_ns": 18725262,
+    "budget_ok": false
+  },
+  "2-idle": {
+    "samples": 300,
+    "late_samples": 9,
+    "skipped_slots": 11,
+    "p50_ns": 769178,
+    "p95_ns": 1237660,
+    "p99_ns": 3295409,
+    "max_ns": 37146787,
+    "budget_ok": false
+  },
+  "2-load": {
+    "samples": 300,
+    "late_samples": 299,
+    "skipped_slots": 266,
+    "p50_ns": 6793759,
+    "p95_ns": 8880215,
+    "p99_ns": 15743661,
+    "max_ns": 40719237,
+    "budget_ok": false
+  },
+  "3-idle": {
+    "samples": 300,
+    "late_samples": 3,
+    "skipped_slots": 4,
+    "p50_ns": 327718,
+    "p95_ns": 498254,
+    "p99_ns": 1193260,
+    "max_ns": 10596846,
+    "budget_ok": false
+  },
+  "3-load": {
+    "samples": 300,
+    "late_samples": 300,
+    "skipped_slots": 275,
+    "p50_ns": 6725669,
+    "p95_ns": 10000751,
+    "p99_ns": 15660088,
+    "max_ns": 27172045,
+    "budget_ok": false
+  }
+}

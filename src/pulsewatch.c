@@ -14,6 +14,7 @@
 #include <sys/utsname.h>
 
 #define NS_PER_S INT64_C(1000000000)
+#define PULSE_GRACE_NS INT64_C(3000000000)
 struct sample { int64_t target, woke, late, skipped; };
 
 static int64_t monotonic_ns(void) {
@@ -68,6 +69,9 @@ static int wait_until(struct backend *b, int64_t target) {
     struct itimerspec arm = {.it_value = absolute_ts(target)};
     if (timer_settime(b->timer, TIMER_ABSTIME, &arm, NULL) == -1) return -1;
     for (;;) {
+        const uint64_t timeout = (uint64_t)(target + PULSE_GRACE_NS);
+        if (TimerTimeout(CLOCK_MONOTONIC, _NTO_TIMEOUT_RECEIVE | TIMER_ABSTIME,
+                         NULL, &timeout, NULL) == -1) return -1;
         struct _pulse pulse;
         if (MsgReceivePulse(b->channel, &pulse, sizeof pulse, NULL) == -1) {
             if (errno == EINTR) continue;
@@ -108,6 +112,11 @@ int main(int argc, char **argv) {
         fprintf(stderr, "Usage: %s PERIOD_MS(1..1000) SAMPLE_COUNT(1..10000) LATE_US(0..10000000)\n", argv[0]);
         return 2;
     }
+    struct timespec resolution;
+    if (clock_getres(CLOCK_MONOTONIC, &resolution) != 0) {
+        perror("clock_getres"); return 1;
+    }
+    const int64_t clock_res = (int64_t)resolution.tv_sec * NS_PER_S + resolution.tv_nsec;
     struct utsname os;
     if (uname(&os) == -1) { perror("uname"); return 1; }
     struct sample *rows = calloc((size_t)count, sizeof(*rows));
@@ -146,9 +155,9 @@ int main(int argc, char **argv) {
                i + 1, s->target, s->woke, s->late, s->skipped);
     }
     fprintf(stderr,
-            "os=%s release=%s arch=%s backend=%s samples=%d threshold_us=%d "
+            "os=%s release=%s arch=%s backend=%s period_ms=%d samples=%d threshold_us=%d clock_res_ns=%" PRId64 " "
             "late_samples=%d skipped_slots=%" PRId64 " max_lateness_ns=%" PRId64 "\n",
-            os.sysname, os.release, os.machine, BACKEND_NAME, count, threshold_us,
+            os.sysname, os.release, os.machine, BACKEND_NAME, period_ms, count, threshold_us, clock_res,
             late_count, skipped, maximum);
     free(rows);
     return fflush(stdout) == EOF ? 1 : 0;
